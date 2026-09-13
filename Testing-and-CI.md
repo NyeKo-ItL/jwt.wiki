@@ -38,14 +38,17 @@ only showed up interoperating with an independent implementation. See
 
 The `jwttest` sub-package exports fakes and shared conformance suites so
 consumers can validate a custom `KeyProvider` or `RevocationStore`
-implementation without reimplementing the test logic themselves:
+implementation without reimplementing the test logic themselves. It is meant
+for test code and imports `testing`; it is not pulled into consumers that only
+import the main `jwt` package. See the dedicated [[jwttest]] guide for exact
+signatures and examples:
 
 ```go
 jwttest.FakeKeyProvider
 jwttest.FakeRevocationStore
 jwttest.NewSigningPair(...)
-jwttest.RunKeyProviderConformance(t, yourProvider)
-jwttest.RunRevocationStoreConformance(t, yourStore)
+jwttest.RunKeyProviderConformance(t, name, newProvider)
+jwttest.RunRevocationStoreConformance(t, name, newStore)
 ```
 
 Run one of these suites against a Redis-backed `KeyProvider` or a database-

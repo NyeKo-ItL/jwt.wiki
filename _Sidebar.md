@@ -13,6 +13,7 @@
 **Seeing it run**
 - [Examples](Examples)
 - [Testing and CI](Testing-and-CI)
+- [jwttest](jwttest)
 
 ---
 [spec.md](https://github.com/NyeKo-ItL/jwt/blob/main/spec.md)
