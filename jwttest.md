@@ -1,10 +1,9 @@
 # jwttest
 
-`jwttest` fournit des fakes et des suites de conformité pour tester les
-implémentations qui branchent leurs propres composants sur les interfaces
-injectables de `jwt`.
+`jwttest` provides fakes and conformance suites for testing implementations
+that connect their own components to `jwt`'s injectable interfaces.
 
-Import :
+Import:
 
 ```go
 import (
@@ -17,16 +16,16 @@ import (
 )
 ```
 
-Les extraits ci-dessous utilisent ces imports.
+The snippets below use these imports.
 
-Le package est destiné aux tests. Utilisez-le depuis des fichiers `*_test.go`
-ou depuis un module de test séparé. Il importe `testing` et ne fait pas partie
-du chemin d'exécution de la bibliothèque `jwt` seule.
+This package is intended for tests. Use it from `*_test.go` files or from a
+separate test module. It imports `testing` and is not part of the execution
+path of the `jwt` library itself.
 
 ## FakeKeyProvider
 
-`FakeKeyProvider` implémente `jwt.KeyProvider` en mémoire. Les clés sont
-indexées par leur `Kid`.
+`FakeKeyProvider` implements `jwt.KeyProvider` in memory. Keys are indexed by
+their `Kid`.
 
 ```go
 func TestMyProvider(t *testing.T) {
@@ -43,16 +42,16 @@ func TestMyProvider(t *testing.T) {
 }
 ```
 
-Comportement utile en test :
+Useful behavior in tests:
 
-- `Err` force `Lookup` à retourner cette erreur ;
-- un `kid` vide résout la clé si le provider contient exactement une clé ;
-- un `kid` vide est ambigu si plusieurs clés sont présentes ;
-- une clé absente retourne `(jwt.Key{}, false, nil)`.
+- `Err` forces `Lookup` to return that error;
+- an empty `kid` resolves the key if the provider contains exactly one key;
+- an empty `kid` is ambiguous when multiple keys are present;
+- a missing key returns `(jwt.Key{}, false, nil)`.
 
 ## FakeRevocationStore
 
-`FakeRevocationStore` implémente `jwt.RevocationStore` en mémoire.
+`FakeRevocationStore` implements `jwt.RevocationStore` in memory.
 
 ```go
 func TestRevocation(t *testing.T) {
@@ -76,23 +75,23 @@ func TestRevocation(t *testing.T) {
 }
 ```
 
-Comportement utile en test :
+Useful behavior in tests:
 
-- `Now` permet de contrôler l'horloge ;
-- une expiration nulle signifie une révocation permanente ;
-- une révocation expirée est supprimée lors de la lecture ;
-- `Err` force `Revoke` et `IsRevoked` à retourner cette erreur ;
-- le store est protégé pour permettre des accès concurrents.
+- `Now` allows the clock to be controlled;
+- a zero expiration means permanent revocation;
+- an expired revocation is removed when read;
+- `Err` forces `Revoke` and `IsRevoked` to return that error;
+- the store is protected for concurrent access.
 
 ## NewSigningPair
 
-`NewSigningPair` génère une paire Ed25519 et retourne :
+`NewSigningPair` generates an Ed25519 key pair and returns:
 
-1. un `jwt.Signer` ;
-2. un `jwt.KeyProvider` contenant la clé publique correspondante.
+1. a `jwt.Signer`;
+2. a `jwt.KeyProvider` containing the corresponding public key.
 
-Le helper évite de répéter la génération de clé dans les tests de middleware,
-de handlers ou de code de haut niveau.
+The helper avoids repeating key generation in middleware, handler, or
+higher-level code tests.
 
 ```go
 func TestHandler(t *testing.T) {
@@ -116,16 +115,16 @@ func TestHandler(t *testing.T) {
 }
 ```
 
-Le premier argument est le `testing.TB` courant. Le helper appelle `Helper()`
-et arrête le test avec `Fatalf` si la génération ou la construction du signer
-échoue.
+The first argument is the current `testing.TB`. The helper calls `Helper()`
+and stops the test with `Fatalf` if key generation or signer construction
+fails.
 
-## Suite KeyProvider
+## KeyProvider suite
 
-`RunKeyProviderConformance` vérifie le comportement attendu par le chemin de
-résolution des clés de `jwt`.
+`RunKeyProviderConformance` verifies the behavior expected by `jwt`'s key
+resolution path.
 
-Signature :
+Signature:
 
 ```go
 func RunKeyProviderConformance(
@@ -135,7 +134,7 @@ func RunKeyProviderConformance(
 )
 ```
 
-Exemple avec une implémentation personnalisée :
+Example with a custom implementation:
 
 ```go
 func TestDatabaseKeyProvider(t *testing.T) {
@@ -149,22 +148,22 @@ func TestDatabaseKeyProvider(t *testing.T) {
 }
 ```
 
-La suite vérifie notamment :
+The suite checks, among other things:
 
-- la résolution par `kid` ;
-- l'absence d'une clé inconnue ;
-- la résolution d'un `kid` vide quand une seule clé est disponible.
+- resolution by `kid`;
+- the absence of an unknown key;
+- resolution of an empty `kid` when exactly one key is available.
 
-La factory est appelée avec les clés de chaque sous-test. Elle doit créer un
-provider isolé à partir de ces clés et ne doit pas réutiliser un état mutable
-entre les sous-tests.
+The factory is called with the keys for each subtest. It must create an
+isolated provider from those keys and must not reuse mutable state between
+subtests.
 
-## Suite RevocationStore
+## RevocationStore suite
 
-`RunRevocationStoreConformance` vérifie le comportement attendu par les
-helpers de révocation.
+`RunRevocationStoreConformance` verifies the behavior expected by the
+revocation helpers.
 
-Signature :
+Signature:
 
 ```go
 func RunRevocationStoreConformance(
@@ -174,7 +173,7 @@ func RunRevocationStoreConformance(
 )
 ```
 
-Exemple :
+Example:
 
 ```go
 func TestRedisRevocationStore(t *testing.T) {
@@ -188,26 +187,26 @@ func TestRedisRevocationStore(t *testing.T) {
 }
 ```
 
-La suite vérifie notamment :
+The suite checks, among other things:
 
-- un identifiant inconnu n'est pas révoqué ;
-- une révocation future est active ;
-- une révocation déjà expirée est inactive ;
-- une expiration nulle produit une révocation permanente.
+- an unknown identifier is not revoked;
+- a future revocation is active;
+- an already expired revocation is inactive;
+- a zero expiration produces a permanent revocation.
 
-La factory doit retourner un store neuf pour chaque sous-test. Cette isolation
-évite qu'un état ou une horloge d'un scénario affecte les suivants.
+The factory must return a new store for each subtest. This isolation prevents
+state or a clock from one scenario from affecting the next ones.
 
-## Limites
+## Limitations
 
-Les suites partagées vérifient le contrat commun des interfaces. Elles ne
-remplacent pas les tests propres au backend :
+The shared suites verify the common interface contract. They do not replace
+backend-specific tests for:
 
-- erreurs réseau et reconnexion pour un provider distant ;
-- concurrence et atomicité du stockage ;
-- sérialisation ou migrations de la base ;
-- limites de taille et politiques de cache ;
-- comportement spécifique du backend en cas de panne.
+- network errors and reconnection for a remote provider;
+- storage concurrency and atomicity;
+- database serialization or migrations;
+- size limits and cache policies;
+- backend-specific failure behavior.
 
-Utilisez `jwttest` pour le contrat commun, puis ajoutez les tests spécifiques à
-votre implémentation.
+Use `jwttest` for the common contract, then add tests specific to your
+implementation.

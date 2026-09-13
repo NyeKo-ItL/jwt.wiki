@@ -1,10 +1,9 @@
 # Design Decisions
 
-*The "partis pris": binding constraints, not suggestions, that shape every
-part of the API.*
+_The binding constraints, not suggestions, that shape every part of the API._
 
-These are the binding constraints from `spec.md` §0 and §4 — the "partis
-pris" that shape every part of the API. They are constraints the library
+These are the binding constraints from `spec.md` §0 and §4 that shape every
+part of the API. They are constraints the library
 enforces on itself, not suggestions a caller can opt out of.
 
 ## One package, not many
@@ -22,22 +21,22 @@ makes a small library tedious to write against.
 
 ## Signing is curated; verifying is permissive; both stay open to extension
 
-For every key type, the library only *ships* a built-in `Signer` constructor
+For every key type, the library only _ships_ a built-in `Signer` constructor
 for the best-practice algorithm(s) of that family. `Verifier` construction,
 by contrast, covers the entire applicable JWA/EdDSA registry, because the
 library must validate tokens minted by third parties (Google, Okta,
 Microsoft Entra ID, any other conformant issuer) that may use an algorithm
 the library would never choose itself:
 
-| Key family | Built-in signing | Built-in verification |
-|---|---|---|
-| HMAC | HS256 / HS384 / HS512 | same three |
-| RSA | **PS256/384/512 (RSA-PSS) only** | PS256/384/512 **and** RS256/384/512 (PKCS#1 v1.5, verify-only) |
-| ECDSA | ES256 / ES384 / ES512 | same three |
-| EdDSA | Ed25519 | Ed25519 |
+| Key family | Built-in signing                 | Built-in verification                                          |
+| ---------- | -------------------------------- | -------------------------------------------------------------- |
+| HMAC       | HS256 / HS384 / HS512            | same three                                                     |
+| RSA        | **PS256/384/512 (RSA-PSS) only** | PS256/384/512 **and** RS256/384/512 (PKCS#1 v1.5, verify-only) |
+| ECDSA      | ES256 / ES384 / ES512            | same three                                                     |
+| EdDSA      | Ed25519                          | Ed25519                                                        |
 
 Google, Okta, and Entra ID all issue RS256 ID tokens today, so verification
-must support PKCS#1 v1.5 — but the library will never *produce* a PKCS#1
+must support PKCS#1 v1.5 — but the library will never _produce_ a PKCS#1
 v1.5 signature out of the box; RSA-PSS is the only RSA signing path it
 ships.
 
@@ -124,8 +123,8 @@ discipline:
    unrepresentable.** No built-in implementation exists for them, and the
    allowlist check runs independently of what a custom implementation
    reports.
-3. Built-in *signing* is restricted to the curated best-practice set per key
-   type; built-in *verification* is not; both remain open to caller
+3. Built-in _signing_ is restricted to the curated best-practice set per key
+   type; built-in _verification_ is not; both remain open to caller
    extension.
 4. **Verified vs. unverified parsing are distinct, differently-named
    functions** (`Parse`/`DecryptClaims` vs `ParseInsecure`). The insecure
