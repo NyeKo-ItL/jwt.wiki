@@ -1,5 +1,7 @@
 # Keys and JWKS
 
+*The `Key` type, JWK/JWKS parsing, thumbprints, key resolution, and key-material parsers.*
+
 ## The `Key` type
 
 `Key` is the package's JWK representation. Build one from a stdlib
@@ -104,3 +106,12 @@ The library never reads a file or generates key material itself — every
 parser takes `[]byte` the caller already produced (e.g. via `pem.Decode`),
 and the caller picks the parser matching the known encoding rather than the
 library guessing across PEM/hex/base64/raw.
+
+## See also
+
+- **[[JWS Signing and Verification]]** / **[[JWE Encryption]]** — where
+  `Key` and `KeyProvider` feed into signing, verification, and decryption.
+- **[[Design Decisions]]** — why key resolution is an injectable interface
+  and why the library never touches the filesystem.
+- **[[Testing and CI]]** — `jwttest.RunKeyProviderConformance` for testing a
+  custom `KeyProvider`.

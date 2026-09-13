@@ -1,14 +1,41 @@
 # jwt
 
+[![CI](https://github.com/NyeKo-ItL/jwt/actions/workflows/ci.yml/badge.svg)](https://github.com/NyeKo-ItL/jwt/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/NyeKo-ItL/jwt.svg)](https://pkg.go.dev/github.com/NyeKo-ItL/jwt)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/NyeKo-ItL/jwt/blob/main/LICENSE)
+
 A single-package JWT / JOSE library for Go: JWS signing and verification, JWE
 encryption, JWK / JWKS handling with pluggable key resolution, OIDC and
 provider-specific claim sets, the RFC 9068 access-token profile, opaque-token
 utilities, revocation, and a thin RFC 6750 bearer adapter — one import path,
 zero third-party runtime dependencies.
 
+## Quick start
+
 ```sh
 go get github.com/NyeKo-ItL/jwt
 ```
+
+```go
+signer, _ := jwt.NewHMACSigner(jwt.HS256, secret, "k1")
+token, _ := jwt.Sign(MyClaims{
+    RegisteredClaims: jwt.RegisteredClaims{
+        Issuer:    "me",
+        ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
+    },
+}, signer)
+
+keys := jwt.StaticKeyProvider(jwt.FromHMACSecret(secret, "k1"))
+var claims MyClaims // type inferred from &claims — no jwt.Parse[...]
+err := jwt.Parse(ctx, token, &claims, keys, jwt.WithAllowedAlgorithms(jwt.HS256))
+```
+
+`jwt.WithAllowedAlgorithms` is mandatory (RFC 8725 §3.1); `alg: none` is
+never representable in either direction. See **[[JWS Signing and
+Verification]]** for the full API, or **[[Examples]]** for five complete,
+runnable programs.
+
+## What it covers
 
 `jwt` covers JWS (HMAC, RSA-PSS sign / PKCS#1 v1.5 verify, ECDSA, Ed25519),
 JWE (RSA-OAEP-256, ECDH-ES(+A256KW), A256KW, `dir` with AES-GCM), the full
@@ -18,19 +45,23 @@ OIDC standard and provider claim sets, opaque-token utilities, revocation
 (`RevocationStore`), per-encoding key-material parsers, and a bearer
 extraction/middleware adapter. Verification is mandatory-allowlist by
 construction: `Parse` and every `Decrypter` reject any algorithm the caller
-did not explicitly permit, and `alg: none` is never representable in either
-direction.
+did not explicitly permit.
 
 The authoritative design document is [`spec.md`](https://github.com/NyeKo-ItL/jwt/blob/main/spec.md)
 in the repository root; this wiki is a guided tour of the same material,
 organized around how you'd actually reach for the library.
 
-## Pages
+## Guide index
+
+**Why the API looks the way it does**
 
 - **[[Design Decisions]]** — the "partis pris": why one package, why signing
   is curated but verifying is permissive, why `alg: none` cannot exist, why
-  every storage-shaped dependency is an interface, and the other constraints
-  that shape the whole API.
+  every storage-shaped dependency is an interface, and the security
+  invariants enforced by the library itself.
+
+**Using the library, by concern**
+
 - **[[JWS Signing and Verification]]** — `Sign` / `Parse` / `ParseInsecure`,
   the algorithm allowlist, `Signer` / `Verifier`, and the built-in
   constructors for HMAC, RSA-PSS, RSA PKCS#1 v1.5 (verify-only), ECDSA and
@@ -48,6 +79,9 @@ organized around how you'd actually reach for the library.
   rotation with reuse detection (`TokenFamily` / `RotationResult`),
   `RevocationStore`, and the RFC 6750 bearer helpers (`BearerToken`,
   `Middleware`, `WriteChallenge`).
+
+**Seeing it run**
+
 - **[[Examples]]** — a walkthrough of the five runnable programs under
   `examples/`.
 - **[[Testing and CI]]** — how the test suite, fuzz targets, the `interop/`
@@ -64,3 +98,12 @@ extraction.
 **Out:** an OAuth 2.x authorization server, OIDC relying-party flow
 orchestration, file I/O, key generation. See `spec.md` §2.2 for the full
 rationale.
+
+## Project links
+
+[README](https://github.com/NyeKo-ItL/jwt#readme) ·
+[CHANGELOG](https://github.com/NyeKo-ItL/jwt/blob/main/CHANGELOG.md) ·
+[CONTRIBUTING](https://github.com/NyeKo-ItL/jwt/blob/main/CONTRIBUTING.md) ·
+[SECURITY](https://github.com/NyeKo-ItL/jwt/blob/main/SECURITY.md) ·
+[spec.md](https://github.com/NyeKo-ItL/jwt/blob/main/spec.md) ·
+[pkg.go.dev](https://pkg.go.dev/github.com/NyeKo-ItL/jwt)

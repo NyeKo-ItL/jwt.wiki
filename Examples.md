@@ -1,5 +1,7 @@
 # Examples
 
+*Five runnable programs, one per core capability.*
+
 Five runnable programs live under `examples/` in the repository, each a
 self-contained `package main` demonstrating one capability end to end. Run
 any of them with `go run ./examples/<name>`.
@@ -108,3 +110,12 @@ err := jwt.Parse(context.Background(), idToken, &claims, keys,
 
 Full source: `examples/verify_idtoken/main.go`. See [[Keys and JWKS]] and
 [[Claims and OIDC]].
+
+## See also
+
+- **[[JWS Signing and Verification]]**, **[[JWE Encryption]]**,
+  **[[Keys and JWKS]]**, **[[Claims and OIDC]]**,
+  **[[Opaque Tokens, Revocation and HTTP]]** — the concept guide behind each
+  example.
+- **[[Testing and CI]]** — how the examples fit alongside the test suite,
+  fuzzing, and the `interop/` module.

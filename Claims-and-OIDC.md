@@ -1,5 +1,7 @@
 # Claims and OIDC
 
+*`RegisteredClaims`, the JOSE header, and the OIDC / provider claim sets.*
+
 ## `RegisteredClaims`
 
 Embed `jwt.RegisteredClaims` in your own struct to flatten the full RFC
@@ -70,3 +72,13 @@ Emit the required `"typ": "at+jwt"` header when signing with
 `jwt.Sign(claims, signer, jwt.WithType(jwt.AccessTokenType))`, and validate
 the profile-specific claim requirements (beyond what `Parse`'s standard
 options already check) with `ValidateAccessTokenClaims`.
+
+## See also
+
+- **[[JWS Signing and Verification]]** — `Sign` and `Parse`, which these
+  claim types are generic arguments to.
+- **[[Keys and JWKS]]** — resolving the keys a provider's JWKS document
+  publishes.
+- **[[Examples]]** — `verify_idtoken` walks the full flow end to end.
+- **[[Design Decisions]]** — why OIDC provider interoperability is a
+  first-class concern.

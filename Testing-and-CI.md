@@ -1,5 +1,7 @@
 # Testing and CI
 
+*The test suite, fuzzing, the `interop/` module, `apidiff`, and `jwttest`.*
+
 ## Test suite and fuzzing
 
 The package is developed spec/TDD-first against `spec.md` §5. CI (`test`
@@ -75,3 +77,11 @@ release tag with `golang.org/x/exp/cmd/apidiff`, and the job:
 `examples/` holds five standalone `package main` programs, each
 demonstrating one end-to-end capability without a test harness in the way.
 See [[Examples]] for a walkthrough of each.
+
+## See also
+
+- **[[JWE Encryption]]** — the Concat KDF bug the `interop/` module caught.
+- **[[Keys and JWKS]]** / **[[Opaque Tokens, Revocation and HTTP]]** — the
+  `KeyProvider` / `RevocationStore` interfaces `jwttest` validates.
+- **[[Design Decisions]]** — the invariants the test suite and fuzz targets
+  exist to enforce.

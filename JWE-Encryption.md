@@ -1,5 +1,7 @@
 # JWE Encryption
 
+*`EncryptClaims` / `DecryptClaims`, key management, and content encryption.*
+
 ## Encrypt and decrypt claims
 
 ```go
@@ -53,3 +55,11 @@ that's deliberate, to avoid turning decryption errors into an oracle.
 
 See `examples/jwe_roundtrip` (walked through in [[Examples]]) for a full
 ECDH-ES+A256KW round trip against an ephemeral P-256 key.
+
+## See also
+
+- **[[Keys and JWKS]]** — building the `*rsa.PublicKey` / `*ecdsa.PublicKey`
+  values these constructors take.
+- **[[Design Decisions]]** — the fail-closed and no-filesystem invariants.
+- **[[Testing and CI]]** — the interop bug this feature's cross-check module
+  caught.

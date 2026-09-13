@@ -1,5 +1,8 @@
 # Design Decisions
 
+*The "partis pris": binding constraints, not suggestions, that shape every
+part of the API.*
+
 These are the binding constraints from `spec.md` §0 and §4 — the "partis
 pris" that shape every part of the API. They are constraints the library
 enforces on itself, not suggestions a caller can opt out of.
@@ -154,5 +157,11 @@ discipline:
     not panic or allocate unbounded memory.
 12. **Clock is injectable** (`WithClock`) for every time-based check.
 
-See also [[JWS Signing and Verification]] and [[JWE Encryption]] for where
-these invariants show up in the concrete API.
+## See also
+
+- **[[JWS Signing and Verification]]** — the allowlist, `Signer`/`Verifier`,
+  and the anti-confusion check in the concrete API.
+- **[[JWE Encryption]]** — the fail-closed decryption invariant in practice.
+- **[[Keys and JWKS]]** / **[[Opaque Tokens, Revocation and HTTP]]** — the
+  injectable `KeyProvider` / `RevocationStore` interfaces.
+- **[[Home]]** — full guide index.

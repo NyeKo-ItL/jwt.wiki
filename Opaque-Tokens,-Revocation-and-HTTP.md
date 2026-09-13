@@ -1,5 +1,7 @@
 # Opaque Tokens, Revocation and HTTP
 
+*`OpaqueToken`, refresh-token rotation, `RevocationStore`, and the RFC 6750 bearer adapter.*
+
 ## Opaque tokens
 
 `OpaqueToken` models a non-JWT bearer token (e.g. a refresh token) as a
@@ -92,3 +94,13 @@ This is deliberately a thin adapter, not an authorization framework: it
 covers extraction, verification, and the standard challenge response — role
 or scope checks, rate limiting, and everything else stay the application's
 responsibility.
+
+## See also
+
+- **[[JWS Signing and Verification]]** — `Parse`, which `Middleware` wraps.
+- **[[Design Decisions]]** — why `OpaqueToken` has exactly two constructors
+  and why `RevocationStore` is an injectable interface.
+- **[[Testing and CI]]** — `jwttest.RunRevocationStoreConformance` for
+  testing a custom `RevocationStore`.
+- **[[Examples]]** — `refresh_rotation` and `http_middleware` walk both
+  halves of this page end to end.

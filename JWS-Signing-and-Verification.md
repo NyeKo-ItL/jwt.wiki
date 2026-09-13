@@ -1,5 +1,7 @@
 # JWS Signing and Verification
 
+*`Sign`, `Parse`, and the built-in `Signer` / `Verifier` constructors.*
+
 ## Sign
 
 ```go
@@ -103,3 +105,13 @@ building a `Verifier` from it. An RSA `Key` can never be used to satisfy an
 See [[Opaque Tokens, Revocation and HTTP]] for `Middleware`, `BearerToken`,
 `ClaimsFromContext`, and `WriteChallenge`, which wrap `Parse` for RFC 6750
 bearer-token handlers.
+
+## See also
+
+- **[[Design Decisions]]** — why signing is curated but verifying is
+  permissive, and why `alg: none` is unrepresentable.
+- **[[Keys and JWKS]]** — `KeyProvider` and the `Key` type used to resolve
+  verification keys.
+- **[[Claims and OIDC]]** — the ready-made claim types typically passed as
+  `Parse`'s `dst`.
+- **[[Examples]]** — `basic_hmac` and `verify_idtoken` walk this end to end.
